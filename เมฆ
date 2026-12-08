@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mek | ธัชพงศ์ สีเขียวรัตน์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+            color: #f8fafc;
+        }
+
+        /* วงกลมแสงพื้นหลัง */
+        .bg-glow-1, .bg-glow-2 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        .bg-glow-1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(56, 189, 248, 0.35);
+            top: -50px;
+            left: -50px;
+        }
+        .bg-glow-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(139, 92, 246, 0.35);
+            bottom: -80px;
+            right: -50px;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 20px) scale(1.1); }
+        }
+
+        /* การ์ดหลักสไตล์ Glassmorphism */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            max-width: 520px;
+            width: 100%;
+            border-radius: 28px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .profile-img {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            padding: 4px;
+            background: #0f172a;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .nickname {
+            font-size: 1.05rem;
+            color: #38bdf8;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        /* กล่องข้อมูลส่วนตัว */
+        .info-grid {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.92rem;
+            color: #e2e8f0;
+        }
+
+        .info-icon {
+            font-size: 1.15rem;
+            background: rgba(56, 189, 248, 0.15);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            display: block;
+        }
+
+        /* งานอดิเรก */
+        .section-title {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .hobbies {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .hobby-tag {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .hobby-tag:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+        }
+
+        /* ปุ่มทักทาย */
+        .btn-greet {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-greet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .greet-msg {
+            margin-top: 12px;
+            font-size: 0.88rem;
+            color: #7dd3fc;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="card">
+        <div class="profile-wrapper">
+            <!-- ถ้ามีรูปตัวเอง ให้เอารูปใส่โฟลเดอร์เดียวกันแล้วเปลี่ยน src เป็นชื่อไฟล์รูป เช่น "mek.jpg" -->
+            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=MekThatchaphong&backgroundColor=b6e3f4" alt="รูปโปรไฟล์ เมฆ" class="profile-img">
+        </div>
+
+        <div>
+            <span class="badge">☁️ Welcome to My Space</span>
+        </div>
+
+        <h1>นายธัชพงศ์ สีเขียวรัตน์</h1>
+        <div class="nickname">ชื่อเล่น: เมฆ (Mek)</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">🏫</div>
+                <div>
+                    <span class="info-label">สถานศึกษา</span>
+                    <strong>โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย ปทุมธานี</strong>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🎓</div>
+                <div>
+                    <span class="info-label">ระดับชั้นและเลขที่</span>
+                    <strong>ชั้นมัธยมศึกษาปีที่ 5/2 เลขที่ 5</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">งานอดิเรกที่ชอบ</div>
+        <div class="hobbies">
+            <div class="hobby-tag">🎧 ฟังเพลง</div>
+            <div class="hobby-tag">🎮 เล่นเกม</div>
+            <div class="hobby-tag">⚽ เล่นกีฬา</div>
+        </div>
+
+        <button class="btn-greet" onclick="sayHello()">👋 กดทักทายเมฆ</button>
+        <div class="greet-msg" id="greetText"></div>
+    </div>
+
+    <script>
+        const messages = [
+            "ยินดีที่ได้รู้จักครับ! 👋✨",
+            "ขอบคุณที่แวะเข้ามาเยี่ยมชมเว็บของเมฆนะ ☁️",
+            "ไว้มาเล่นเกมหรือเล่นกีฬาด้วยกันได้นะครับ ⚽🎮"
+        ];
+        let index = 0;
+
+        function sayHello() {
+            const textEl = document.getElementById("greetText");
+            textEl.textContent = messages[index];
+            index = (index + 1) % messages.length;
+        }
+    </script>
+
+</body>
+</html>

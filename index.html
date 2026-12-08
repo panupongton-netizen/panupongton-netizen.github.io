@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัว - [ใส่ชื่อของคุณ]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 500px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #764ba2;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(118, 75, 162, 0.3);
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #764ba2;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .bio {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .info-box {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .info-box p {
+            margin-bottom: 8px;
+        }
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+        .skill-tag {
+            background: #edf2f7;
+            color: #5a67d8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn {
+            text-decoration: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- เปลี่ยนลิงก์รูปภาพหรือใส่ชื่อไฟล์รูปของตัวเอง เช่น profile.jpg -->
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Student" alt="รูปโปรไฟล์" class="profile-img">
+        
+        <h1>สวัสดีครับ/ค่ะ ผม/ฉันชื่อ [ชื่อ-นามสกุล]</h1>
+        <div class="subtitle">ชื่อเล่น: [ชื่อเล่น] | ชั้น [ม.X/X] เลขที่ [XX]</div>
+        
+        <p class="bio">
+            [เขียนแนะนำตัวเองสั้นๆ เช่น ยินดีต้อนรับสู่เว็บไซต์แนะนำตัวของฉัน ฉันสนใจด้านการเขียนโปรแกรม การออกแบบเว็บไซต์ และเทคโนโลยีใหม่ๆ]
+        </p>
+
+        <div class="info-box">
+            <p><strong>🏫 โรงเรียน:</strong> [ชื่อโรงเรียนของคุณ]</p>
+            <p><strong>🎯 งานอดิเรก:</strong> [เช่น เล่นเกม, ฟังเพลง, อ่านหนังสือ, เขียนโค้ด]</p>
+            <p><strong>💡 คติประจำใจ:</strong> [เช่น ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น]</p>
+        </div>
+
+        <div class="skills">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">[ทักษะอื่นๆ]</span>
+        </div>
+
+        <div class="social-links">
+            <a href="[ใส่ลิงก์ Facebook หรือ IG]" target="_blank" class="btn">ติดต่อฉัน</a>
+        </div>
+    </div>
+
+</body>
+</html>
